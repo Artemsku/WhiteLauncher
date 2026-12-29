@@ -1,0 +1,19 @@
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import javax.imageio.ImageIO;
+import java.io.File;
+class Mark {
+ public static void main(String[] args)throws Exception{
+  for(int size:new int[]{64,128,256}){
+   var img=new BufferedImage(size,size,BufferedImage.TYPE_INT_ARGB);
+   var g=img.createGraphics();
+   g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);
+   g.scale(size/512.,size/512.);
+   g.setColor(new Color(0x16213b));g.fillRoundRect(0,0,512,512,220,220);
+   g.setColor(new Color(0x59dece));g.fillPolygon(new int[]{256,300,256,212},new int[]{64,108,152,108},4);
+   g.setColor(new Color(0xf3f7ff));g.fillPolygon(new int[]{56,136,191,231,281,321,376,456,366,286,256,226,146},new int[]{134,134,304,189,189,304,134,134,380,380,295,380,380},13);
+   g.dispose();
+   ImageIO.write(img,"png",new File(args[0],size+".png"));
+  }
+ }
+}

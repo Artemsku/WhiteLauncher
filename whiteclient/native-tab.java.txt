@@ -1,0 +1,38 @@
+    // Native PolyPlus Tab rendering calls shouldBadgeTab immediately before blitting.
+    // Keep its layout and remote player lookup intact across mapping changes.
+    private static void ownBadge(ClassNode n) {
+        int count=0;
+        for(var m:n.methods) for(var x:m.instructions.toArray()){
+            if(m.name.equals("shouldBadgeTab") && x instanceof MethodInsnNode a && a.name.equals("getShowPolyPlusIndicator")){
+                var add=new InsnList();
+                var player=Type.getArgumentTypes(m.desc)[0].getInternalName();
+                var profile="com/mojang/authlib/GameProfile";
+                for(String part:List.of("id","name")){
+                    add.add(new VarInsnNode(ALOAD,0));
+                    add.add(new MethodInsnNode(INVOKEVIRTUAL,player,player.endsWith("class_640")?"method_2966":"getProfile","()L"+profile+";",false));
+                    add.add(new MethodInsnNode(INVOKEVIRTUAL,profile,part,part.equals("id")?"()Ljava/util/UUID;":"()Ljava/lang/String;",false));
+                }
+                add.add(new MethodInsnNode(INVOKESTATIC,"whiteclient/TabMark","select","(ZLjava/util/UUID;Ljava/lang/String;)Z",false));
+                m.instructions.insert(a,add);m.maxStack=Math.max(m.maxStack,3);count++;
+            }
+            if(m.name.equals("shouldBadgeTab") && x instanceof FieldInsnNode f && f.name.equals("DEBUG_FORCE")){
+                m.instructions.set(f,new FieldInsnNode(GETSTATIC,"whiteclient/TabMark","mine","Z"));count++;
+            }
+            if(m.name.equals("<clinit>") && x instanceof FieldInsnNode f && f.name.equals("BADGE_TEXTURE") && f.getOpcode()==PUTSTATIC){
+                var create=(MethodInsnNode)x.getPrevious();
+                var add=new InsnList();
+                add.add(new LdcInsnNode("whiteclient"));add.add(new LdcInsnNode("icon.png"));
+                add.add(create.clone(null));
+                add.add(new FieldInsnNode(PUTSTATIC,"whiteclient/TabMark","icon","Ljava/lang/Object;"));
+                m.instructions.insert(f,add);count++;
+            }
+            if((m.name.equals("blitTab")||m.name.equals("blitTabHead")) && x instanceof FieldInsnNode f && f.name.endsWith("BADGE_TEXTURE")){
+                var add=new InsnList();
+                add.add(new MethodInsnNode(INVOKESTATIC,"whiteclient/TabMark","texture","(Ljava/lang/Object;)Ljava/lang/Object;",false));
+                add.add(new TypeInsnNode(CHECKCAST,Type.getType(f.desc).getInternalName()));
+                m.instructions.insert(f,add);count++;
+            }
+        }
+        if(count!=5)throw new IllegalStateException("Unsupported Tab hooks "+count);
+        System.out.println("[WhiteClient] Native Tab hooks: "+count);
+    }

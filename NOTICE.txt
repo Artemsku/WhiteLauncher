@@ -1,0 +1,5 @@
+WhiteLauncher — modified version, 2026-12-23. GPL-3.0-only. No warranty.
+Based on OneForAllLauncher (OneForAllLauncher contributors) and OneClient (Polyfrost Inc.).
+Design © 2026 Polyfrost. All rights reserved.
+https://github.com/OneForAllLauncher/OneForAllLauncher
+https://github.com/Polyfrost/OneLauncher
