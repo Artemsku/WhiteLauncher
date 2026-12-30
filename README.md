@@ -1,86 +1,88 @@
 # WhiteLauncher | WhiteClient
 
-![Version](https://img.shields.io/badge/Release-1.0.0-536DFE?style=for-the-badge&logo=github&logoColor=white) ![Platform](https://img.shields.io/badge/Platform-Windows-536DFE?style=for-the-badge) ![Rust](https://img.shields.io/badge/Rust-536DFE?style=for-the-badge&logo=rust&logoColor=white)
+**English** · [Русский](README.ru.md)
 
-**[WhiteLauncher является форком OneLauncher](https://github.com/Polyfrost/OneLauncher)**
+![Version](https://img.shields.io/badge/Release-1.0.0-536DFE?style=for-the-badge&logo=github&logoColor=white) ![Platform](https://img.shields.io/badge/Platform-Windows-536DFE?style=for-the-badge) ![Rust](https://img.shields.io/badge/Rust-536DFE?style=for-the-badge&logo=rust&logoColor=white) [![Stars and installer downloads](docs/counters.svg)](https://github.com/Artemsku/WhiteLauncher/releases)
 
-Единый репозиторий, содержащий исходный код WhiteLauncher, WhiteClient и их общей программной части.
+**[WhiteLauncher is a fork of OneLauncher](https://github.com/Polyfrost/OneLauncher)**
 
-**WhiteLauncher** — современный лаунчер Minecraft, написанный на Rust, с поддержкой пользовательских сборок, управления модами, версиями Java и несколькими способами авторизации.
+This repository contains the source code for WhiteLauncher, WhiteClient and their shared components.
 
-**WhiteClient** — PvP-клиент Minecraft с набором предварительно настроенных модов, гибкой персонализацией интерфейса и возможностью установки в один клик.
+**WhiteLauncher** is a Minecraft launcher written in Rust. Create your own instances, manage mods and Java versions, and choose how to sign in.
 
-## Установка
+**WhiteClient** is a Minecraft PvP client with preconfigured mods and a customizable interface. Install it in one click from WhiteLauncher.
 
-Вы можете скачать последнюю версию WhiteLauncher в разделе [GitHub Releases](https://github.com/Artemsku/WhiteLauncher/releases/latest).
+## Installation
+
+Download the latest version of WhiteLauncher from [GitHub Releases](https://github.com/Artemsku/WhiteLauncher/releases/latest).
 
 | Windows (x86_64) | macOS | Linux |
 |:---:|:---:|:---:|
-| [Установщик](https://github.com/Artemsku/WhiteLauncher/releases/download/1.0.0/WhiteLauncher-Setup.exe) | — | — |
+| [Installer](https://github.com/Artemsku/WhiteLauncher/releases/download/1.0.0/WhiteLauncher-Setup.exe) | — | — |
 
-WhiteClient встроен в WhiteLauncher и не требует отдельной установки. Необходимую версию Java можно скачать непосредственно через лаунчер.
+WhiteClient comes with WhiteLauncher. You can download the required Java version directly from the launcher.
 
-## Возможности
+## Features
 
 ### WhiteLauncher
 
-- Создание и управление сборками Minecraft.
-- Поддержка Fabric, Forge, NeoForge и Quilt.
-- Интеграция Modrinth, CurseForge и FTB.
-- Встроенный менеджер версий Java.
-- Поддержка Microsoft, Ely.by, автономных аккаунтов и собственных серверов авторизации.
-- Импорт и экспорт сборок.
-- Встроенный анализ игровых журналов и ошибок.
-- Discord Rich Presence.
+- Create and manage Minecraft instances.
+- Choose Fabric, Forge, NeoForge or Quilt.
+- Browse Modrinth, CurseForge and FTB.
+- Manage Java versions in the launcher.
+- Sign in with Microsoft, Ely.by or a custom authentication server, or use an offline account.
+- Import and export modpacks.
+- Review game logs and diagnose crashes.
+- Share your activity with Discord Rich Presence.
 
 ### WhiteClient
 
-- Предварительно настроенные PvP-сборки.
-- Встроенное меню управления модами.
-- Настраиваемый HUD.
-- Профили настроек и обмен конфигурациями.
-- Внутриигровое общение.
-- Анимация плащей и объёмные скины.
+- Preconfigured PvP instances.
+- In-game mod settings.
+- Customizable HUD.
+- Settings profiles and configuration sharing.
+- In-game chat.
+- Animated capes and 3D skins.
 - Discord Rich Presence.
 
 ---
 
 <details>
-<summary><strong>Для разработчиков</strong></summary>
+<summary><strong>For developers</strong></summary>
 
-### Участие в разработке
+### Contributing
 
-Мы приветствуем любой вклад в развитие проекта! Перед началом работы ознакомьтесь с [руководством для участников](CONTRIBUTING.md).
+Contributions are welcome! Read the [contributing guidelines](CONTRIBUTING.md) before getting started.
 
-### Требования
+### Requirements
 
-Следующие инструменты необходимы исключительно для самостоятельной сборки проекта из исходного кода.
+You only need these tools to build the project from source.
 
 - [Rust](https://rustup.rs/)
 - [Java Development Kit](https://adoptium.net/)
 - Visual Studio Build Tools
 - Windows SDK
 
-### Сборка и запуск
+### Building and running
 
 ```sh
-# Запуск приложения
+# Run the launcher
 cargo run -p oneclient_app --bin WhiteLauncher
 
-# Сборка релизной версии
+# Build a release binary
 cargo build -p oneclient_app --bin WhiteLauncher --release
 ```
 
 </details>
 
-## Благодарности
+## Acknowledgments
 
 - [OneLauncher / OneClient](https://github.com/Polyfrost/OneLauncher)
 - [OneForAllLauncher](https://github.com/liwwyy/OneForAllLauncher)
 - [Prism Launcher](https://github.com/PrismLauncher/PrismLauncher)
 
-Благодарим разработчиков и сообщество за вклад в развитие Minecraft.
+Thank you to the developers and community members who contributed to these projects.
 
-## Лицензия
+## License
 
-Информация о лицензировании и используемых компонентах доступна в файлах [LICENSE](LICENSE), [NOTICE](NOTICE.txt) и [ATTRIBUTION](ATTRIBUTION.md).
+See [LICENSE](LICENSE), [NOTICE](NOTICE.txt) and [ATTRIBUTION](ATTRIBUTION.md) for licensing and third-party component information.

@@ -1,0 +1,32 @@
+name: Update README counters
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: readme-counters
+jobs:
+  counters:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Count stars and Windows installer downloads
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          stars=$(gh api "$repo" --jq .stargazers_count)
+          downloads=$(gh api --paginate "$repo/releases?per_page=100" | jq -s '[.[][] | select(.draft == false) | .assets[] | select(.name == "WhiteLauncher-Setup.exe") | .download_count] | add // 0')
+          [[ "$stars" =~ ^[0-9]+$ && "$downloads" =~ ^[0-9]+$ ]]
+          path="$repo/contents/docs/counters.svg"
+          gh api "$path?ref=main" > current.json
+          jq -r .content current.json | base64 -d > current.svg
+          sed -E "s/Stars: [0-9]+, Installer downloads: [0-9]+/Stars: $stars, Installer downloads: $downloads/;s/(x=\"92\" y=\"18\">)[0-9]+/\1${stars}/;s/(x=\"261\" y=\"18\">)[0-9]+/\1${downloads}/" current.svg > next.svg
+          if ! cmp -s current.svg next.svg; then
+            gh api --method PUT "$path" -f branch=main -f sha="$(jq -r .sha current.json)" \
+              -f message="Refresh README counters" -f content="$(base64 -w0 next.svg)" --silent
+          fi
