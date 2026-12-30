@@ -4,7 +4,7 @@
 
 ![Version](https://img.shields.io/badge/Release-1.0.0-536DFE?style=for-the-badge&logo=github&logoColor=white) ![Platform](https://img.shields.io/badge/Platform-Windows-536DFE?style=for-the-badge) ![Rust](https://img.shields.io/badge/Rust-536DFE?style=for-the-badge&logo=rust&logoColor=white) [![Звёзды и скачивания установщика](docs/counters.svg)](https://github.com/Artemsku/WhiteLauncher/releases)
 
-**[WhiteLauncher является форком OneLauncher](https://github.com/Polyfrost/OneLauncher)**
+## **[WhiteLauncher является форком OneLauncher](https://github.com/Polyfrost/OneLauncher)**
 
 Единый репозиторий, содержащий исходный код WhiteLauncher, WhiteClient и их общей программной части.
 
