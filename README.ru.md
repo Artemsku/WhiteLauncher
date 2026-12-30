@@ -77,9 +77,10 @@ cargo build -p oneclient_app --bin WhiteLauncher --release
 
 ## Благодарности
 
-- [OneLauncher / OneClient](https://github.com/Polyfrost/OneLauncher)
-- [OneForAllLauncher](https://github.com/liwwyy/OneForAllLauncher)
-- [Prism Launcher](https://github.com/PrismLauncher/PrismLauncher)
+- [OneLauncher / OneClient](https://github.com/Polyfrost/OneLauncher) — основа лаунчера и клиента.
+- [OneForAllLauncher](https://github.com/OneForAllLauncher/OneForAllLauncher) — расширенная система авторизации.
+- [FreesmLauncher](https://github.com/FreesmTeam/FreesmLauncher) — механизмы офлайн-аккаунтов и пользовательской авторизации.
+- [Prism Launcher](https://github.com/PrismLauncher/PrismLauncher) — идеи управления сборками и версиями Java.
 
 Благодарим разработчиков и сообщество за вклад в развитие Minecraft.
 

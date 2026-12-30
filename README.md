@@ -77,9 +77,10 @@ cargo build -p oneclient_app --bin WhiteLauncher --release
 
 ## Acknowledgments
 
-- [OneLauncher / OneClient](https://github.com/Polyfrost/OneLauncher)
-- [OneForAllLauncher](https://github.com/liwwyy/OneForAllLauncher)
-- [Prism Launcher](https://github.com/PrismLauncher/PrismLauncher)
+- [OneLauncher / OneClient](https://github.com/Polyfrost/OneLauncher) — the foundation of our launcher and client.
+- [OneForAllLauncher](https://github.com/OneForAllLauncher/OneForAllLauncher) — extended account and authentication support.
+- [FreesmLauncher](https://github.com/FreesmTeam/FreesmLauncher) — offline account handling and custom authentication.
+- [Prism Launcher](https://github.com/PrismLauncher/PrismLauncher) — ideas for managing instances and Java versions.
 
 Thank you to the developers and community members who contributed to these projects.
 
