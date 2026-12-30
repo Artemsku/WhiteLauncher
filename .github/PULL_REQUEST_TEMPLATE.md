@@ -1,24 +1,13 @@
-## Description
+## What changed and why?
 
-<!-- Describe your changes in detail along with its rationale -->
+<!-- Include the affected component and link any related issue. -->
 
-## Related Issue(s)
+## How to verify
 
-<!-- List the issue(s) this PR solves, if any -->
-Fixes #
+<!-- Give steps and expected results. Include the Minecraft version for client changes. -->
 
-## How to test
+## Checks
 
-<!-- Provide steps to test this PR -->
-
-## Documentation
-
-<!--
-Does this PR require updates to the documentation at docs.polyfrost.org?
-* Yes
-  * 1. Please create a docs issue: https://github.com/Polyfrost/Nexus/issues/new?assignees=&labels=bug&template=new_feature.yml
-  * 2. Make sure this api is cross compatible with the existing api (or at least documented as such, see our policy on cross compatibility at https://contributing.polyfrost.org/)
-  * 2. Paste the link to the docs issue below this comment
-* No
-  * Are you sure? If so, nothing to do here.
--->
+- Automated tests or documentation checks
+- Manual checks in the launcher or in game
+- Anything still untested

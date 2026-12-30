@@ -1,56 +1,33 @@
-# Contributing to OneForAllLauncher
+# Contributing to WhiteLauncher and WhiteClient
 
-OneForAllLauncher is a fork of OneClient by Polyfrost, licensed under GPL-3.0-only.
-Preserve LICENSE, ATTRIBUTION.md and original copyright notices.
+**English** · [Русский](CONTRIBUTING.ru.md)
 
-## Scope
+You can help by reporting a bug, improving a translation, testing a build or sending a patch. Please follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
-This fork only adds or modifies features directly associated with:
+## Report a bug or suggest a feature
 
-- Standalone offline accounts.
-- Ely.by authentication support.
-- Custom authentication server support.
+Search [existing issues](https://github.com/Artemsku/WhiteLauncher/issues) first. Tell us where the problem occurs.
 
-Contributions must directly support one of these account features. Keep
-modifications to OneLauncher minimal so the fork remains easy to maintain,
-review and update. Necessary maintenance must support this scope without
-introducing additional features. Propose unrelated features, general launcher
-improvements and UI redesigns to upstream OneLauncher.
+- **WhiteLauncher** — installation, accounts, Java, downloads and custom Minecraft instances.
+- **WhiteClient** — preconfigured PvP builds, in-game menus and mods.
 
-Reuse upstream implementations, Freya components, styling, layout and interaction
-patterns. Avoid broad refactors, mechanical renames and unrelated formatting.
-Keep upstream instance import/export and sharing rather than adding fork-specific
-exporters. Preserve existing fork data, account formats, installation identities
-and updater compatibility.
+Include the launcher version, operating system, steps to reproduce, what you expected and what happened. For in-game issues, include the Minecraft version, loader and Java version. For a feature request, describe what you want to do and how the change would help.
 
-The local skin hook is restricted to launches with an actual offline
-account (`AccountKind::Offline`). It must not load for Microsoft, Ely.by or custom
-accounts, including when those accounts are launched without internet or with
-the explicit offline launch mode.
+Remove tokens, personal paths, server addresses and private messages from screenshots and logs. Never attach account files.
 
-## Changes and validation
+## Improve a translation
 
-Follow [README.md](README.md) for building, testing and packaging, and
-[AGENTS.md](AGENTS.md) for repository conventions and compatibility requirements.
-The application behavior and acceptance checks are in
-[the implementation plan](docs/implementation-plan.md); planned features are not
-yet available in released builds.
+You can suggest a correction in an issue without writing code. Include the language, screen, current text and proposed wording. For example, the Russian button that confirms quitting the game should read “Выйти”.
 
-In a pull request, explain which supported account feature the change serves,
-why the upstream implementation needs to differ, and how the behavior was
-verified. Keep commits focused and separate fork-specific behavior from upstream
-maintenance. Include targeted tests for changed behavior and upgrade compatibility.
-Run relevant build, formatting, lint and test checks; documentation-only changes
-need link and diff checks rather than an application build.
+- Launcher strings live in [packages/oneclient_app/lang](packages/oneclient_app/lang). Use [en_us.json](packages/oneclient_app/lang/en_us.json) as the reference.
+- For the client, see [whiteclient](whiteclient) and its [language files](whiteclient/lang). Include the affected Minecraft version.
+- Keep keys, placeholders and formatting intact. Leave in-game HUD text and physical key labels in English.
 
-Do not take screenshots or perform automated visual comparisons unless the owner
-explicitly requests them. The owner manually tests UI changes. Account creation,
-onboarding, startup, side-by-side installation and packaged upgrades must be
-verified as relevant before publishing a release.
+## Submit a change
 
-## Upstream updates and reports
+1. Create a branch from the latest `main`. Keep each pull request focused on one change.
+2. Launcher and installer code is in [packages](packages) and [setup](setup). In-game changes belong in [whiteclient](whiteclient). Keep WhiteClient additions out of custom launcher instances.
+3. Check the affected behavior. For example, run `cargo test -p oneclient_discord --lib` for Discord changes. For translations, validate the files and check the text on screen. For documentation, check links and formatting.
+4. Describe the change, link any related issue, and list what you tested and what remains unverified. Separate automated results from in-game checks.
 
-The fork follows stable OneLauncher/OneClient releases. It will usually be
-updated within a day of an upstream stable release, after validation.
-
-Submit issues and pull requests to this fork, rather than to Polyfrost for fork-specific behavior.
+Preserve [LICENSE](LICENSE), [ATTRIBUTION.md](ATTRIBUTION.md), [NOTICE.txt](NOTICE.txt) and original copyright notices.

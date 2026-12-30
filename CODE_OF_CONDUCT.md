@@ -1,7 +1,6 @@
 # Contributor Covenant Code of Conduct
 
-This is a modified version of the Contributor Covenant to clarify trolling (line 35),
-and add contact information (lines 67-68).
+This adaptation of the Contributor Covenant applies to WhiteLauncher and WhiteClient.
 
 ## Our Pledge
 
@@ -61,10 +60,10 @@ representative at an online or offline event.
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement via
-[our Discord server](https://polyfrost.org/discord), or via
-[email](mailto:coc@polyfrost.org).
+Report misconduct privately to the project owner using a contact method
+they have shared with you. If you need a private channel, ask for one
+without disclosing the incident or identifying anyone in a public issue.
+
 All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the

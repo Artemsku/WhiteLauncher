@@ -1,16 +1,10 @@
 name: Bug report
-description: Create a report to help us improve Polyfrost. Include screenshots if possible.
+description: Report a problem with WhiteLauncher or WhiteClient.
 labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Before raising an issue, please search for existing issues to avoid creating duplicates.
-  - type: input
-    attributes:
-      label: Original reporter/ticket ID
-      description: If you are rewording a ticket, put the original reporter(s) and ticket ID(s). If not, leave this blank.
-    validations:
-      required: false
+      value: Check existing issues first. Remove personal data and tokens from logs and screenshots.
   - type: dropdown
     attributes:
       label: Project
@@ -18,7 +12,10 @@ body:
       multiple: true
       options:
         - Core
-        - OneForAllLauncher
+        - WhiteLauncher
+        - WhiteClient
+        - Installer
+        - Translations
   - type: textarea
     attributes:
       label: Describe the bug
@@ -47,7 +44,7 @@ body:
       label: Operating System information
       description: Information about your environment.
       placeholder: |
-        macOS 13.4.2, git 1.4.0, etc.
+        Windows 11, WhiteLauncher 1.0.0, Minecraft 1.8.9, Fabric, Java 21
     validations:
       required: false
   - type: textarea
