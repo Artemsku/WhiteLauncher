@@ -9,15 +9,16 @@ authors = [
   "Polyfrost",
   "Polyfrost Contributors",
   "OneForAllLauncher contributors",
+  "WhiteLauncher contributors",
 ]
-documentation = "https://github.com/liwwyy/OneForAllLauncher"
+documentation = "https://github.com/Artemsku/WhiteLauncher"
 edition = "2024"
-homepage = "https://polyfrost.org/projects/oneclient"
+homepage = "https://github.com/Artemsku/WhiteLauncher"
 license = "GPL-3.0-only"
 readme = "README.md"
-repository = "https://github.com/liwwyy/OneForAllLauncher"
+repository = "https://github.com/Artemsku/WhiteLauncher"
 rust-version = "1.97"
-version = "2.16.0+1"
+version = "1.0.0"
 
 [workspace.dependencies]
 # core

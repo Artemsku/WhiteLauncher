@@ -1,0 +1,12 @@
+body:
+  - type: markdown
+    attributes:
+      value: Remove tokens and personal data before sharing. Удалите токены и личные данные перед публикацией.
+  - type: textarea
+    attributes:
+      label: Idea / Идея
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Versions / Версии

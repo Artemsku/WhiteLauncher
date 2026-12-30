@@ -1,0 +1,75 @@
+name: Windows installer
+on:
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: Create a private draft release / Создать черновик релиза
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency: windows-installer
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_RELEASE_LTO: thin
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python distribution/test_release_notes.py
+          if ($LASTEXITCODE) {throw 'Tests failed'}
+          python .github/scripts/check.py --notes
+          if ($LASTEXITCODE) {throw 'Source verification failed'}
+          rustup update stable
+          if ($LASTEXITCODE) {throw 'Rust update failed'}
+          $env:JAVA_HOME=$env:JAVA_HOME_21_X64
+          ./prepare-build.ps1
+          ./build-local.ps1 -Release
+          cargo test --locked -p oneclient_discord --lib
+          if ($LASTEXITCODE) {throw 'RPC tests failed'}
+          ./pack-local.ps1 -Release
+          $file='WhiteLauncher-Setup.exe'
+          ((Get-FileHash $file).Hash.ToLowerInvariant()+'  '+$file) | Set-Content "$file.sha256" -Encoding ascii
+          python -c "import tomllib; print(tomllib.load(open('Cargo.toml','rb'))['workspace']['package']['version'])" > version.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          retention-days: 5
+          if-no-files-found: error
+          path: |
+            WhiteLauncher-Setup.exe
+            WhiteLauncher-Setup.exe.sha256
+            release.md
+            version.txt
+  draft:
+    needs: build
+    if: inputs.draft
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-x64
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          sha256sum -c WhiteLauncher-Setup.exe.sha256
+          version=$(tr -d '\r\n' < version.txt)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if gh release view "$version" >/dev/null 2>&1; then
+            echo "Release already exists"
+            exit 1
+          fi
+          tags=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$version" --jq '.[].ref')
+          if grep -Fxq "refs/tags/$version" <<< "$tags"; then exit 1; fi
+          gh release create "$version" --draft --target "$GITHUB_SHA" --title "$version" --notes-file release.md WhiteLauncher-Setup.exe WhiteLauncher-Setup.exe.sha256

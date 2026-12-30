@@ -35,3 +35,8 @@ id_ed25519
 id_rsa
 
 /setup/target/
+
+/.deps/
+/tmp/
+/WhiteLauncher-Setup.exe
+/WhiteLauncher-Setup.exe.sha256

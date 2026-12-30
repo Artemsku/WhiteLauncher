@@ -1,8 +1,10 @@
-# WhiteLauncher | WhiteClient
+![WhiteLauncher | WhiteClient](docs/banner.svg)
 
 [English](README.md) · **Русский**
 
-![Version](https://img.shields.io/badge/Release-1.0.0-536DFE?style=for-the-badge&logo=github&logoColor=white) ![Platform](https://img.shields.io/badge/Platform-Windows-536DFE?style=for-the-badge) ![Rust](https://img.shields.io/badge/Rust-536DFE?style=for-the-badge&logo=rust&logoColor=white) [![Звёзды и скачивания установщика](docs/counters.svg)](https://github.com/Artemsku/WhiteLauncher/releases)
+![Platform](https://img.shields.io/badge/Platform-Windows-536DFE?style=for-the-badge) ![Rust](https://img.shields.io/badge/Rust-536DFE?style=for-the-badge&logo=rust&logoColor=white) [![Звёзды и скачивания установщика](docs/counters.svg)](https://github.com/Artemsku/WhiteLauncher/releases) [![Checks](https://github.com/Artemsku/WhiteLauncher/actions/workflows/checks.yml/badge.svg)](https://github.com/Artemsku/WhiteLauncher/actions/workflows/checks.yml) [![GPL 3.0](https://img.shields.io/badge/license-GPL--3.0-536dfe)](LICENSE)
+
+[Частые вопросы](FAQ.ru.md) · [История версий](CHANGELOG.ru.md) · [Безопасность](SECURITY.ru.md) · [Обсуждения](https://github.com/Artemsku/WhiteLauncher/discussions)
 
 ## **[WhiteLauncher является форком OneLauncher](https://github.com/Polyfrost/OneLauncher)**
 
@@ -18,7 +20,7 @@
 
 | Windows (x86_64) | macOS | Linux |
 |:---:|:---:|:---:|
-| [Установщик](https://github.com/Artemsku/WhiteLauncher/releases/download/1.0.0/WhiteLauncher-Setup.exe) | — | — |
+| [Установщик](https://github.com/Artemsku/WhiteLauncher/releases/latest/download/WhiteLauncher-Setup.exe) | — | — |
 
 WhiteClient встроен в WhiteLauncher и не требует отдельной установки. Необходимую версию Java можно скачать непосредственно через лаунчер.
 
@@ -54,24 +56,7 @@ WhiteClient встроен в WhiteLauncher и не требует отдель�
 
 Мы приветствуем любой вклад в развитие проекта! Перед началом работы ознакомьтесь с [руководством для участников](CONTRIBUTING.ru.md).
 
-### Требования
-
-Следующие инструменты необходимы исключительно для самостоятельной сборки проекта из исходного кода.
-
-- [Rust](https://rustup.rs/)
-- [Java Development Kit](https://adoptium.net/)
-- Visual Studio Build Tools
-- Windows SDK
-
-### Сборка и запуск
-
-```sh
-# Запуск приложения
-cargo run -p oneclient_app --bin WhiteLauncher
-
-# Сборка релизной версии
-cargo build -p oneclient_app --bin WhiteLauncher --release
-```
+[Сборка для Windows](BUILD.ru.md)
 
 </details>
 

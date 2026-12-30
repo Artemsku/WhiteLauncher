@@ -1,0 +1,27 @@
+name: Предложение
+description: Предложить улучшение
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Удалите личные данные и токены. Об уязвимостях сообщайте по инструкции SECURITY.ru.md.
+  - type: textarea
+    attributes:
+      label: Компонент
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Какую задачу нужно решить
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Предлагаемое решение
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Другие варианты
+    validations:
+      required: false

@@ -11,6 +11,6 @@ pub struct ChangelogEntry {
 pub async fn fetch_changelog(_net: &RequestClient) -> LauncherResult<Vec<ChangelogEntry>> {
     Ok(vec![ChangelogEntry {
         version: env!("CARGO_PKG_VERSION").to_string(),
-        body: include_str!("../../../FORK_CHANGELOG.md").to_string(),
+        body: include_str!("../../../CHANGELOG.md").to_string(),
     }])
 }

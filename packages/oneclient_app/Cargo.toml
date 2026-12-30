@@ -1,6 +1,6 @@
 [package]
 name = "oneclient_app"
-description = "OneForAllLauncher Freya App"
+description = "WhiteLauncher desktop application"
 version = { workspace = true }
 license = { workspace = true }
 edition = { workspace = true }
@@ -101,6 +101,7 @@ windows = { version = "=0.62.2", features = [
 [target.'cfg(windows)'.build-dependencies]
 winresource = "=0.1.31"
 
+# Legacy upstream packaging. WhiteLauncher uses pack-local.ps1.
 [package.metadata.packager]
 product-name = "OneForAllLauncher"
 identifier = "com.oneforall.OneForAllLauncher"
@@ -126,7 +127,7 @@ resources = [
   { src = "icons/generated/Assets.car", target = "Assets.car" },
   { src = "../../LICENSE", target = "LICENSE" },
   { src = "../../ATTRIBUTION.md", target = "ATTRIBUTION.md" },
-  { src = "../../FORK_CHANGELOG.md", target = "FORK_CHANGELOG.md" },
+  { src = "../../docs/archive/FORK_CHANGELOG.md", target = "FORK_CHANGELOG.md" },
   # >>> CRT_RESOURCES >>>
   # <<< CRT_RESOURCES <<<
 ]
@@ -203,7 +204,7 @@ auto-req = "builtin"
 assets = [
   { source = "../../LICENSE", dest = "/usr/share/licenses/oneforall-launcher/LICENSE", mode = "644" },
   { source = "../../ATTRIBUTION.md", dest = "/usr/share/doc/oneforall-launcher/ATTRIBUTION.md", mode = "644", doc = true },
-  { source = "../../FORK_CHANGELOG.md", dest = "/usr/share/doc/oneforall-launcher/FORK_CHANGELOG.md", mode = "644", doc = true },
+  { source = "../../docs/archive/FORK_CHANGELOG.md", dest = "/usr/share/doc/oneforall-launcher/FORK_CHANGELOG.md", mode = "644", doc = true },
   { source = "target/release/oneforall_app", dest = "/usr/bin/oneforall_app", mode = "755" },
   { source = "target/release/oneforall_app.desktop", dest = "/usr/share/applications/oneforall_app.desktop", mode = "644" },
   { source = "icons/32x32.png", dest = "/usr/share/icons/hicolor/32x32/apps/oneforall_app.png", mode = "644" },
@@ -211,4 +212,3 @@ assets = [
   { source = "icons/128x128.png", dest = "/usr/share/icons/hicolor/128x128/apps/oneforall_app.png", mode = "644" },
   { source = "icons/512x512.png", dest = "/usr/share/icons/hicolor/512x512/apps/oneforall_app.png", mode = "644" },
 ]
-

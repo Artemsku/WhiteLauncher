@@ -1,0 +1,32 @@
+name: Ошибка
+description: Сообщить об ошибке
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Удалите личные данные и токены. Об уязвимостях сообщайте по инструкции SECURITY.ru.md.
+  - type: textarea
+    attributes:
+      label: Компонент и версии
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Как повторить
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Ожидаемый результат
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Что произошло
+    validations:
+      required: false
+  - type: textarea
+    attributes:
+      label: Версия Windows и Java
+    validations:
+      required: false

@@ -1,8 +1,10 @@
-# WhiteLauncher | WhiteClient
+![WhiteLauncher | WhiteClient](docs/banner.svg)
 
 **English** · [Русский](README.ru.md)
 
-![Version](https://img.shields.io/badge/Release-1.0.0-536DFE?style=for-the-badge&logo=github&logoColor=white) ![Platform](https://img.shields.io/badge/Platform-Windows-536DFE?style=for-the-badge) ![Rust](https://img.shields.io/badge/Rust-536DFE?style=for-the-badge&logo=rust&logoColor=white) [![Stars and installer downloads](docs/counters.svg)](https://github.com/Artemsku/WhiteLauncher/releases)
+![Platform](https://img.shields.io/badge/Platform-Windows-536DFE?style=for-the-badge) ![Rust](https://img.shields.io/badge/Rust-536DFE?style=for-the-badge&logo=rust&logoColor=white) [![Stars and installer downloads](docs/counters.svg)](https://github.com/Artemsku/WhiteLauncher/releases) [![Checks](https://github.com/Artemsku/WhiteLauncher/actions/workflows/checks.yml/badge.svg)](https://github.com/Artemsku/WhiteLauncher/actions/workflows/checks.yml) [![GPL 3.0](https://img.shields.io/badge/license-GPL--3.0-536dfe)](LICENSE)
+
+[FAQ](FAQ.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Discussions](https://github.com/Artemsku/WhiteLauncher/discussions)
 
 ## **[WhiteLauncher is a fork of OneLauncher](https://github.com/Polyfrost/OneLauncher)**
 
@@ -18,7 +20,7 @@ Download the latest version of WhiteLauncher from [GitHub Releases](https://gith
 
 | Windows (x86_64) | macOS | Linux |
 |:---:|:---:|:---:|
-| [Installer](https://github.com/Artemsku/WhiteLauncher/releases/download/1.0.0/WhiteLauncher-Setup.exe) | — | — |
+| [Installer](https://github.com/Artemsku/WhiteLauncher/releases/latest/download/WhiteLauncher-Setup.exe) | — | — |
 
 WhiteClient comes with WhiteLauncher. You can download the required Java version directly from the launcher.
 
@@ -54,24 +56,7 @@ WhiteClient comes with WhiteLauncher. You can download the required Java version
 
 Contributions are welcome! Read the [contributing guidelines](CONTRIBUTING.md) before getting started.
 
-### Requirements
-
-You only need these tools to build the project from source.
-
-- [Rust](https://rustup.rs/)
-- [Java Development Kit](https://adoptium.net/)
-- Visual Studio Build Tools
-- Windows SDK
-
-### Building and running
-
-```sh
-# Run the launcher
-cargo run -p oneclient_app --bin WhiteLauncher
-
-# Build a release binary
-cargo build -p oneclient_app --bin WhiteLauncher --release
-```
+[Build on Windows](BUILD.md)
 
 </details>
 

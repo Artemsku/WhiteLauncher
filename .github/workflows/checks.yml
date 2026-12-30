@@ -1,0 +1,15 @@
+name: Checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 distribution/test_release_notes.py
+      - run: python3 .github/scripts/check.py
+      - run: cargo metadata --locked --no-deps --format-version 1 > /dev/null
