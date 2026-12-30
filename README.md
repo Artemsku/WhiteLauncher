@@ -1,17 +1,86 @@
-# WhiteLauncher 1.0.0
+# WhiteLauncher | WhiteClient
 
-Сборка 25 для Windows x64. WhiteLauncher управляет пользовательскими сборками Minecraft, а WhiteClient запускает готовые PvP-сборки.
+![Version](https://img.shields.io/badge/Release-1.0.0-536DFE?style=for-the-badge&logo=github&logoColor=white) ![Platform](https://img.shields.io/badge/Platform-Windows-536DFE?style=for-the-badge) ![Rust](https://img.shields.io/badge/Rust-536DFE?style=for-the-badge&logo=rust&logoColor=white)
 
-[Скачать WhiteLauncher-Setup.exe](https://github.com/Artemsku/WhiteLauncher/releases/download/1.0.0/WhiteLauncher-Setup.exe)
+**[WhiteLauncher является форком OneLauncher](https://github.com/Polyfrost/OneLauncher)**
 
-## Что входит
+Единый репозиторий, содержащий исходный код WhiteLauncher, WhiteClient и их общей программной части.
 
-- Клиентские версии 1.8.9, 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3 и 26.4.1.
-- Discord Rich Presence с отдельными статусами для лаунчера и клиента. Показ игрового ника и домена сервера включён по умолчанию. Оба переключателя находятся в настройках лаунчера.
-- Исходники лаунчера в packages, установщика в setup и клиентских модификаций в whiteclient.
+**WhiteLauncher** — современный лаунчер Minecraft, написанный на Rust, с поддержкой пользовательских сборок, управления модами, версиями Java и несколькими способами авторизации.
 
-## Разработка
+**WhiteClient** — PvP-клиент Minecraft с набором предварительно настроенных модов, гибкой персонализацией интерфейса и возможностью установки в один клик.
 
-Снимок текущей версии. Лаунчер собран в профиле dev, установщик в release. Скрипты build-local.ps1 и pack-local.ps1 рассчитаны на локальное окружение Windows и запуск из родительского каталога рядом с папками WhiteLauncher, deps и tmp. Пути к инструментам и внешние зависимости нужно настроить отдельно. Сценарии автоматизации исходного форка сохранены в .github/workflows-disabled.
+## Установка
 
-[Описание исходного форка](README-upstream.md) · [Лицензия](LICENSE) · [Авторы и компоненты](ATTRIBUTION.md) · [Уведомления](NOTICE.txt)
+Вы можете скачать последнюю версию WhiteLauncher в разделе [GitHub Releases](https://github.com/Artemsku/WhiteLauncher/releases/latest).
+
+| Windows (x86_64) | macOS | Linux |
+|:---:|:---:|:---:|
+| [Установщик](https://github.com/Artemsku/WhiteLauncher/releases/download/1.0.0/WhiteLauncher-Setup.exe) | — | — |
+
+WhiteClient встроен в WhiteLauncher и не требует отдельной установки. Необходимую версию Java можно скачать непосредственно через лаунчер.
+
+## Возможности
+
+### WhiteLauncher
+
+- Создание и управление сборками Minecraft.
+- Поддержка Fabric, Forge, NeoForge и Quilt.
+- Интеграция Modrinth, CurseForge и FTB.
+- Встроенный менеджер версий Java.
+- Поддержка Microsoft, Ely.by, автономных аккаунтов и собственных серверов авторизации.
+- Импорт и экспорт сборок.
+- Встроенный анализ игровых журналов и ошибок.
+- Discord Rich Presence.
+
+### WhiteClient
+
+- Предварительно настроенные PvP-сборки.
+- Встроенное меню управления модами.
+- Настраиваемый HUD.
+- Профили настроек и обмен конфигурациями.
+- Внутриигровое общение.
+- Анимация плащей и объёмные скины.
+- Discord Rich Presence.
+
+---
+
+<details>
+<summary><strong>Для разработчиков</strong></summary>
+
+### Участие в разработке
+
+Мы приветствуем любой вклад в развитие проекта! Перед началом работы ознакомьтесь с [руководством для участников](CONTRIBUTING.md).
+
+### Требования
+
+Следующие инструменты необходимы исключительно для самостоятельной сборки проекта из исходного кода.
+
+- [Rust](https://rustup.rs/)
+- [Java Development Kit](https://adoptium.net/)
+- Visual Studio Build Tools
+- Windows SDK
+
+### Сборка и запуск
+
+```sh
+# Запуск приложения
+cargo run -p oneclient_app --bin WhiteLauncher
+
+# Сборка релизной версии
+cargo build -p oneclient_app --bin WhiteLauncher --release
+```
+
+</details>
+
+## Благодарности
+
+- [OneLauncher / OneClient](https://github.com/Polyfrost/OneLauncher)
+- [OneForAllLauncher](https://github.com/liwwyy/OneForAllLauncher)
+- [Prism Launcher](https://github.com/PrismLauncher/PrismLauncher)
+
+Благодарим разработчиков и сообщество за вклад в развитие Minecraft.
+
+## Лицензия
+
+Информация о лицензировании и используемых компонентах доступна в файлах [LICENSE](LICENSE), [NOTICE](NOTICE.txt) и [ATTRIBUTION](ATTRIBUTION.md).
