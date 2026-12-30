@@ -6,3 +6,9 @@ Based on OneForAllLauncher (OneForAllLauncher contributors) and OneClient (Polyf
 Design © 2026 Polyfrost. All rights reserved.
 https://github.com/OneForAllLauncher/OneForAllLauncher
 https://github.com/Polyfrost/OneLauncher
+
+Account authentication features adapted from FreesmLauncher.
+https://github.com/FreesmTeam/FreesmLauncher
+
+Additional inspiration from Prism Launcher.
+https://github.com/PrismLauncher/PrismLauncher
