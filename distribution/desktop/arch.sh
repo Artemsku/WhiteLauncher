@@ -25,13 +25,15 @@ docker run --rm -v "$PWD/arch-dist:/out:ro" -v "$input:/input:ro" archlinux:base
     pacman -Syu --noconfirm --needed
     pacman -U --noconfirm /out/*.pkg.tar.zst
     pacman -Qk whitelauncher
+    test "$(stat -c %u:%g /usr/bin/whitelauncher)" = 0:0
     ldd /usr/bin/whitelauncher > /tmp/libs
     cat /tmp/libs
     if grep "not found" /tmp/libs; then exit 1; fi
     test "$(sha256sum < /input/WhiteLauncher)" = "$(sha256sum < /usr/bin/whitelauncher)"
     pacman -S --noconfirm --needed xorg-server-xvfb xorg-xauth xdotool mesa ttf-dejavu
     useradd -m tester
-    runuser -u tester -- env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a bash /input/window.sh'
+    install -m644 /input/window.sh /tmp/window.sh
+    runuser -u tester -- env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a bash /tmp/window.sh'
 cd arch-dist
 sha256sum ./*.pkg.tar.zst > SHA256SUMS
 sha256sum -c SHA256SUMS
