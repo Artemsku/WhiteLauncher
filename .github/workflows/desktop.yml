@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   package:
     strategy:
@@ -26,7 +27,43 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
+      - name: Reuse the compiled executable for packaging-only retries
+        id: previous
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$PREVIOUS" || "$PREVIOUS" != "$(git rev-parse HEAD^)" ]]; then exit 0; fi
+          git diff --quiet HEAD^ HEAD -- . ':!distribution/desktop/package.sh' ':!distribution/desktop/whitelauncher.desktop' ':!.github/workflows/desktop.yml' || exit 0
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$PREVIOUS&event=push" --jq '.workflow_runs[] | select(.path == ".github/workflows/desktop.yml" and .head_branch == "packaging/desktop-1.0.1") | .id' | head -1)
+          if [[ -n "$id" && "$RUNNER_OS" == macOS ]]; then
+            for i in {1..36}; do
+              status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" --jq '.jobs[] | select(.name | contains("${{ matrix.name }}")) | .status')
+              if [[ "$status" != in_progress ]]; then break; fi
+              sleep 20
+            done
+          fi
+          if [[ -n "$id" ]] && gh run download "$id" -n "binary-${{ matrix.name }}" -D "$RUNNER_TEMP/retry"; then
+            mkdir -p target/release
+            install -m755 "$RUNNER_TEMP/retry/WhiteLauncher" target/release/WhiteLauncher
+            echo "reuse=true" >> "$GITHUB_OUTPUT"
+          elif [[ -n "$id" && "$RUNNER_OS" == Linux ]] && gh run download "$id" -n "WhiteLauncher-Linux-x86_64" -D "$RUNNER_TEMP/prev"; then
+            dpkg-deb -x "$RUNNER_TEMP"/prev/*.deb "$RUNNER_TEMP/unpacked"
+            mkdir -p target/release
+            install -m755 "$RUNNER_TEMP/unpacked/usr/bin/whitelauncher" target/release/WhiteLauncher
+            echo "reuse=true" >> "$GITHUB_OUTPUT"
+          elif [[ -n "$id" && "$RUNNER_OS" == macOS ]] && gh run download "$id" -n "WhiteLauncher-${{ matrix.name }}" -D "$RUNNER_TEMP/prev"; then
+            hdiutil attach -readonly -nobrowse -mountpoint "$RUNNER_TEMP/old" "$RUNNER_TEMP"/prev/*.dmg
+            mkdir -p target/release
+            install -m755 "$RUNNER_TEMP/old/WhiteLauncher.app/Contents/MacOS/WhiteLauncher" target/release/WhiteLauncher
+            hdiutil detach "$RUNNER_TEMP/old"
+            echo "reuse=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-java@v4
+        if: steps.previous.outputs.reuse != 'true'
         with:
           distribution: temurin
           java-version: '21'
@@ -39,12 +76,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends build-essential cmake pkg-config clang libfontconfig-dev libfreetype-dev libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libdbus-1-dev libssl-dev rpm cpio dpkg-dev desktop-file-utils
       - name: Prepare pinned dependencies
+        if: steps.previous.outputs.reuse != 'true'
         run: |
           test "$(uname -m)" = "${{ matrix.arch }}"
           rustup update stable --no-self-update
           rustup override set stable
           python distribution/desktop/dependencies.py
       - uses: actions/cache@v4
+        if: steps.previous.outputs.reuse != 'true'
         with:
           path: |
             ~/.cargo/registry
@@ -53,6 +92,7 @@ jobs:
           key: desktop-${{ matrix.name }}-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
           restore-keys: desktop-${{ matrix.name }}-${{ hashFiles('Cargo.lock') }}-
       - name: Compile WhiteLauncher
+        if: steps.previous.outputs.reuse != 'true'
         run: cargo build --locked --release -p oneclient_app --bin WhiteLauncher
       - name: Check embedded WhiteClient versions
         run: python whiteclient/tests/verify_embedded.py target/release/WhiteLauncher
@@ -64,9 +104,65 @@ jobs:
           path: dist/*
           if-no-files-found: error
           retention-days: 14
+      - name: Install DEB on Ubuntu and Debian and RPM on Fedora
+        if: runner.os == 'Linux'
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          for image in ubuntu:22.04 debian:12; do
+            docker run --rm -v "$PWD/dist:/pkgs:ro" "$image" sh -ec '
+              apt-get update -qq
+              DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /pkgs/*.deb
+              ldd /usr/bin/whitelauncher > /tmp/libs
+              if grep "not found" /tmp/libs; then exit 1; fi
+              test -x /usr/bin/whitelauncher'
+          done
+          docker run --rm -v "$PWD/dist:/pkgs:ro" fedora:latest sh -ec '
+            dnf install -y /pkgs/*.rpm
+            ldd /usr/bin/whitelauncher > /tmp/libs
+              if grep "not found" /tmp/libs; then exit 1; fi
+              test -x /usr/bin/whitelauncher'
+
+      - name: Check that the Linux launcher opens a window
+        if: runner.os == 'Linux'
+        timeout-minutes: 4
+        run: |
+          sudo apt-get install -y xvfb xauth xdotool libgl1-mesa-dri ./dist/*.deb
+          xvfb-run -a bash -ec '
+            export LIBGL_ALWAYS_SOFTWARE=1
+            whitelauncher &
+            pid=$!
+            trap "kill $pid || true" EXIT
+            timeout 60 xdotool search --sync --onlyvisible --pid "$pid" getwindowname'
+      - name: Check that macOS opens the installed app
+        if: runner.os == 'macOS'
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          hdiutil attach -readonly -nobrowse -mountpoint "$RUNNER_TEMP/volume" dist/*.dmg
+          ditto "$RUNNER_TEMP/volume/WhiteLauncher.app" "$RUNNER_TEMP/WhiteLauncher.app"
+          hdiutil detach "$RUNNER_TEMP/volume"
+          "$RUNNER_TEMP/WhiteLauncher.app/Contents/MacOS/WhiteLauncher" &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          cat > "$RUNNER_TEMP/windows.swift" <<'SWIFT'
+          import Foundation
+          import CoreGraphics
+          let pid = Int(CommandLine.arguments[1])!
+          let windows = CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWindowID) as! [[String:Any]]
+          exit(windows.contains { ($0[kCGWindowOwnerPID as String] as? Int) == pid && ($0[kCGWindowLayer as String] as? Int) == 0 } ? 0 : 1)
+          SWIFT
+          swiftc "$RUNNER_TEMP/windows.swift" -o "$RUNNER_TEMP/windows"
+          for i in {1..30}; do
+            kill -0 "$pid"
+            if "$RUNNER_TEMP/windows" "$pid"; then exit 0; fi
+            sleep 2
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
+          if-no-files-found: ignore
           name: binary-${{ matrix.name }}
           path: target/release/WhiteLauncher
           retention-days: 2

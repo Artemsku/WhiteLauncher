@@ -30,7 +30,7 @@ with open(sys.argv[1],"wb") as file:
         LSMinimumSystemVersion="13.0", NSHighResolutionCapable=True),file)
 PY
     plutil -lint "$contents/Info.plist"
-    lipo -verify_arch "$arch" "$contents/MacOS/WhiteLauncher"
+    lipo "$contents/MacOS/WhiteLauncher" -verify_arch "$arch"
     otool -L "$exe"
     codesign --force --sign - "$app"
     codesign --verify --strict --verbose "$app"
@@ -43,6 +43,7 @@ PY
     codesign --verify --strict "$work/mount/WhiteLauncher.app"
     test -x "$work/mount/WhiteLauncher.app/Contents/MacOS/WhiteLauncher"
     test "$(readlink "$work/mount/Applications")" = /Applications
+
     hdiutil detach "$work/mount"
     trap - EXIT
 else
@@ -108,6 +109,8 @@ EOF
     mkdir checkrpm
     (cd checkrpm && rpm2cpio "$rpmfile" | cpio -id --quiet)
     cmp "$exe" checkrpm/usr/bin/whitelauncher
+    ldd checkdeb/usr/bin/whitelauncher > linked.txt
+    if grep "not found" linked.txt; then exit 1; fi
 fi
 cd "$out"
 shasum -a 256 ./* > SHA256SUMS
