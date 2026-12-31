@@ -2,7 +2,7 @@
 
 **English** · [Русский](README.ru.md)
 
-![Platform](https://img.shields.io/badge/Platform-Windows-536DFE?style=for-the-badge) ![Rust](https://img.shields.io/badge/Rust-536DFE?style=for-the-badge&logo=rust&logoColor=white) [![Stars and installer downloads](docs/counters.svg)](https://github.com/Artemsku/WhiteLauncher/releases) [![Checks](https://github.com/Artemsku/WhiteLauncher/actions/workflows/checks.yml/badge.svg)](https://github.com/Artemsku/WhiteLauncher/actions/workflows/checks.yml) [![GPL 3.0](https://img.shields.io/badge/license-GPL--3.0-536dfe)](LICENSE)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-536DFE?style=for-the-badge) ![Rust](https://img.shields.io/badge/Rust-536DFE?style=for-the-badge&logo=rust&logoColor=white) [![Stars and installer downloads](docs/counters.svg)](https://github.com/Artemsku/WhiteLauncher/releases) [![Checks](https://github.com/Artemsku/WhiteLauncher/actions/workflows/checks.yml/badge.svg)](https://github.com/Artemsku/WhiteLauncher/actions/workflows/checks.yml) [![GPL 3.0](https://img.shields.io/badge/license-GPL--3.0-536dfe)](LICENSE)
 
 [FAQ](FAQ.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Discussions](https://github.com/Artemsku/WhiteLauncher/discussions)
 
@@ -18,9 +18,17 @@ This repository contains the source code for WhiteLauncher, WhiteClient and thei
 
 Download the latest version of WhiteLauncher from [GitHub Releases](https://github.com/Artemsku/WhiteLauncher/releases/latest).
 
-| Windows (x86_64) | macOS | Linux |
+### Compatibility · 1.0.1
+
+| Windows (x64) | macOS 13+\* | Linux (x64)\* |
 |:---:|:---:|:---:|
-| [Installer](https://github.com/Artemsku/WhiteLauncher/releases/latest/download/WhiteLauncher-Setup.exe) | — | — |
+| [Windows 11](https://github.com/Artemsku/WhiteLauncher/releases/download/1.0.1/WhiteLauncher-Setup.exe) | [Apple Silicon](https://github.com/Artemsku/WhiteLauncher/releases/download/1.0.1/WhiteLauncher-1.0.1-macOS-arm64.dmg) | [Ubuntu 22.04](https://github.com/Artemsku/WhiteLauncher/releases/download/1.0.1/whitelauncher_1.0.1_amd64.deb) |
+| [Windows 10](https://github.com/Artemsku/WhiteLauncher/releases/download/1.0.1/WhiteLauncher-Setup.exe)\* | [Intel](https://github.com/Artemsku/WhiteLauncher/releases/download/1.0.1/WhiteLauncher-1.0.1-macOS-x86_64.dmg) | [Debian 12](https://github.com/Artemsku/WhiteLauncher/releases/download/1.0.1/whitelauncher_1.0.1_amd64.deb) |
+| | | [Fedora 45](https://github.com/Artemsku/WhiteLauncher/releases/download/1.0.1/whitelauncher-1.0.1-1.x86_64.rpm) |
+| | | [Linux Mint](https://github.com/Artemsku/WhiteLauncher/releases/download/1.0.1/whitelauncher_1.0.1_amd64.deb) |
+| | | [Pop!_OS](https://github.com/Artemsku/WhiteLauncher/releases/download/1.0.1/whitelauncher_1.0.1_amd64.deb) |
+
+\* In-game testing required. The launcher itself is also untested on Windows 10, Linux Mint and Pop!_OS.
 
 WhiteClient comes with WhiteLauncher. You can download the required Java version directly from the launcher.
 
