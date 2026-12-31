@@ -32,11 +32,17 @@ PY
     plutil -lint "$contents/Info.plist"
     lipo "$contents/MacOS/WhiteLauncher" -verify_arch "$arch"
     otool -L "$exe"
+    if otool -L "$exe" | grep -E '^[[:space:]]*(/opt/|/usr/local/|@rpath/)' ; then exit 1; fi
     codesign --force --sign - "$app"
     codesign --verify --strict --verbose "$app"
     ln -s /Applications "$work/image/Applications"
     dmg="$out/WhiteLauncher-$version-macOS-$arch.dmg"
-    hdiutil create -quiet -volname WhiteLauncher -srcfolder "$work/image" -format UDZO "$dmg"
+    for attempt in 1 2 3 4; do
+        if hdiutil create -ov -fs HFS+ -volname WhiteLauncher -srcfolder "$work/image" -format UDZO "$dmg"; then
+            break
+        fi
+        sleep 5
+    done
     hdiutil verify "$dmg"
     hdiutil attach -readonly -nobrowse -mountpoint "$work/mount" "$dmg"
     trap 'hdiutil detach "$work/mount"' EXIT
@@ -89,7 +95,7 @@ Release: 1
 Summary: WhiteLauncher for Minecraft and WhiteClient
 License: GPL-3.0-only
 URL: https://github.com/Artemsku/WhiteLauncher
-Requires: libX11, libXcursor, libXi, libXrandr, libxkbcommon-x11, wayland-libs, libglvnd-glx, fontconfig, dbus-libs, xdg-utils
+Requires: libX11, libXcursor, libXi, libXrandr, libxkbcommon-x11, libwayland-client.so.0()(64bit), libglvnd-glx, fontconfig, dbus-libs, xdg-utils
 %description
 Manage Minecraft instances and launch WhiteClient.
 %install
