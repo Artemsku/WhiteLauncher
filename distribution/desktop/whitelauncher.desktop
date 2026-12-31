@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=WhiteLauncher
+Comment=Manage Minecraft instances and launch WhiteClient
+Comment[ru]=Управление сборками Minecraft и запуск WhiteClient
+Exec=whitelauncher
+Icon=whitelauncher
+Terminal=false
+Categories=Game;
+StartupNotify=true

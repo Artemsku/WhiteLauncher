@@ -1,0 +1,72 @@
+name: macOS and Linux packages
+on:
+  push:
+    branches: [packaging/desktop-1.0.1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15, arch: arm64, name: macOS-arm64}
+          - {os: macos-15-intel, arch: x86_64, name: macOS-x86_64}
+          - {os: ubuntu-22.04, arch: x86_64, name: Linux-x86_64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: "3"
+      CARGO_PROFILE_RELEASE_LTO: "false"
+      CARGO_PROFILE_RELEASE_DEBUG: "0"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+      MACOSX_DEPLOYMENT_TARGET: "13.0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Linux build tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake pkg-config clang libfontconfig-dev libfreetype-dev libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libdbus-1-dev libssl-dev rpm cpio dpkg-dev desktop-file-utils
+      - name: Prepare pinned dependencies
+        run: |
+          test "$(uname -m)" = "${{ matrix.arch }}"
+          rustup update stable --no-self-update
+          rustup override set stable
+          python distribution/desktop/dependencies.py
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target/release
+          key: desktop-${{ matrix.name }}-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+          restore-keys: desktop-${{ matrix.name }}-${{ hashFiles('Cargo.lock') }}-
+      - name: Compile WhiteLauncher
+        run: cargo build --locked --release -p oneclient_app --bin WhiteLauncher
+      - name: Check embedded WhiteClient versions
+        run: python whiteclient/tests/verify_embedded.py target/release/WhiteLauncher
+      - name: Package and verify
+        run: bash distribution/desktop/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WhiteLauncher-${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: binary-${{ matrix.name }}
+          path: target/release/WhiteLauncher
+          retention-days: 2
