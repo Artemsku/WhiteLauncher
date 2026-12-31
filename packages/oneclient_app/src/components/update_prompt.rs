@@ -2,7 +2,7 @@ use freya::prelude::*;
 use oneclient_events::Answer;
 
 use crate::i18n::t;
-use crate::updater::UPDATE_CHOICE_INSTALL;
+use crate::updater::{UPDATE_CHOICE_INSTALL, UPDATE_CHOICE_SKIP};
 
 use crate::components::{Button, Icon, IconType, OverlayPopup};
 use crate::hooks::{use_dispatch, use_notifications_snapshot};
@@ -35,6 +35,7 @@ impl Component for UpdatePromptOverlay {
             .map(|choice| choice.label.clone())
             .unwrap_or_else(|| t("oneclient.common.download").to_string());
 
+        let skip = dispatch.clone();
         let close = dispatch.clone();
         let cancel = dispatch.clone();
         let accept = dispatch.clone();
@@ -49,7 +50,7 @@ impl Component for UpdatePromptOverlay {
                     .child(
                         rect()
                             .vertical()
-                            .width(Size::px(440.))
+                            .width(Size::px(630.))
                             .max_width(Size::window_percent(90.))
                             .spacing(14.)
                             .padding(Gaps::new_all(20.))
@@ -75,12 +76,19 @@ impl Component for UpdatePromptOverlay {
                                     ),
                             )
                             .child(
-                                label()
-                                    .text(prompt.question.clone())
-                                    .font_size(text_size(12.))
-                                    .max_lines(4)
+                                ScrollView::new()
                                     .width(Size::fill())
-                                    .color(colors::fg_secondary()),
+                                    .height(Size::Inner)
+                                    .max_height(Size::px(240.))
+                                    .child(
+                                        label()
+                                            .text(prompt.question.clone())
+                                            .font_size(text_size(13.))
+                                            .width(Size::fill())
+                                            .color(colors::fg_secondary())
+                                            .into_element(),
+                                    )
+                                    .into_element(),
                             )
                             .child(
                                 rect()
@@ -88,6 +96,14 @@ impl Component for UpdatePromptOverlay {
                                     .width(Size::fill())
                                     .main_align(Alignment::End)
                                     .spacing(8.)
+                                    .child(
+                                        Button::new()
+                                            .secondary()
+                                            .text(t("white.update.skip"))
+                                            .on_press(move |_| {
+                                                skip.answer_prompt(Answer::new(UPDATE_CHOICE_SKIP))
+                                            }),
+                                    )
                                     .child(
                                         Button::new()
                                             .secondary()

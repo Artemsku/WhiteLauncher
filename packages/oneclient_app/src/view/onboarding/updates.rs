@@ -31,7 +31,7 @@ impl Component for OnboardingUpdates {
             onboarding_illustration(IconType::DownloadCloud02),
             content,
             onboarding_default_nav(Some(Route::OnboardingPreferences {}), move |()| {
-                let automatic = false;
+                let automatic = choice.read().unwrap_or(true);
                 choice.set(Some(automatic));
                 dispatch.edit_settings(|settings| settings.auto_update = automatic);
                 let _ = RouterContext::get().replace(Route::OnboardingSummary {});

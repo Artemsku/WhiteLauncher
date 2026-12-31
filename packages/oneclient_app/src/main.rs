@@ -71,7 +71,7 @@ impl App for OneClientApp {
 
             if !needs_location {
                 let startup = actions.clone();
-                let rescue_bus = events_bus.clone();
+
                 spawn_global(async move {
                     match events::start_launcher(station, events_bus).await {
                         // Must follow startup `sync_bundles` needs the launcher handle and firing
@@ -83,7 +83,6 @@ impl App for OneClientApp {
                         }
                         Err(err) => {
                             events::report_startup_failure(&station, &err);
-                            oneclient_app::updater::spawn_update_check(false, rescue_bus);
                         }
                     }
                 });

@@ -178,26 +178,26 @@ pub(super) fn info(out: &Output) -> anyhow::Result<()> {
 pub(super) async fn update(host: Host, out: &Output) -> anyhow::Result<()> {
     if host == Host::Gui {
         ipc::send(IpcCommand::CheckUpdate);
-        out.line("OneForAllLauncher is checking for updates and will offer to install one");
+        out.line("WhiteLauncher is checking for updates and will offer to install one");
         return Ok(());
     }
 
-    let found = tokio::task::spawn_blocking(crate::update::check_for_update).await??;
+    let found = tokio::task::spawn_blocking(white_update::latest).await??;
     match found {
         Some(update) => {
             out.line(format!(
-                "{} OneForAllLauncher {} is out, you have {}",
+                "{} WhiteLauncher {} is out, you have {}",
                 good("Update:"),
                 update.version,
                 env!("CARGO_PKG_VERSION")
             ));
             out.line(format!(
                 "Download the updated CLI or launcher from {}",
-                accent(crate::update::RELEASES_URL)
+                accent(white_update::LATEST)
             ));
         }
         None => out.line(format!(
-            "OneForAllLauncher {} is up to date",
+            "WhiteLauncher {} is up to date",
             env!("CARGO_PKG_VERSION")
         )),
     }

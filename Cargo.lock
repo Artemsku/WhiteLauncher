@@ -4719,7 +4719,7 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
 name = "oneclient_app"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "accesskit",
  "anyhow",
@@ -4765,12 +4765,14 @@ dependencies = [
  "serde_json",
  "sys-locale",
  "sysinfo",
+ "tempfile",
  "tokio",
  "tokio-util",
  "tracing",
  "tracing-subscriber",
  "url",
  "uuid 1.26.1",
+ "white_update",
  "windows",
  "winresource",
  "zbus",
@@ -4778,7 +4780,7 @@ dependencies = [
 
 [[package]]
 name = "oneclient_auth"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "base64 0.23.1",
  "chrono",
@@ -4803,7 +4805,7 @@ dependencies = [
 
 [[package]]
 name = "oneclient_cli"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "anyhow",
  "cargo-packager-updater",
@@ -4833,12 +4835,13 @@ dependencies = [
  "tracing-subscriber",
  "url",
  "uuid 1.26.1",
+ "white_update",
  "windows-sys 0.61.2",
 ]
 
 [[package]]
 name = "oneclient_cluster"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "bytes 1.12.1",
  "chrono",
@@ -4862,7 +4865,7 @@ dependencies = [
 
 [[package]]
 name = "oneclient_common"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "directories",
  "interfrost",
@@ -4875,7 +4878,7 @@ dependencies = [
 
 [[package]]
 name = "oneclient_content"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "async-trait",
  "async_zip",
@@ -4904,7 +4907,7 @@ dependencies = [
 
 [[package]]
 name = "oneclient_core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "anyhow",
  "async-compression",
@@ -4974,7 +4977,7 @@ dependencies = [
 
 [[package]]
 name = "oneclient_db"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "async-tempfile",
  "chrono",
@@ -4989,7 +4992,7 @@ dependencies = [
 
 [[package]]
 name = "oneclient_discord"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "chrono",
  "discord-rich-presence",
@@ -5001,7 +5004,7 @@ dependencies = [
 
 [[package]]
 name = "oneclient_events"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "thiserror 2.0.21",
  "tokio",
@@ -5011,7 +5014,7 @@ dependencies = [
 
 [[package]]
 name = "oneclient_java"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "astral-tokio-tar",
  "async-tempfile",
@@ -5036,7 +5039,7 @@ dependencies = [
 
 [[package]]
 name = "oneclient_macro"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -5045,7 +5048,7 @@ dependencies = [
 
 [[package]]
 name = "oneclient_mc"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "base64 0.23.1",
  "chrono",
@@ -5067,7 +5070,7 @@ dependencies = [
 
 [[package]]
 name = "oneclient_net"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "arc-swap",
  "async-trait",
@@ -5090,7 +5093,7 @@ dependencies = [
 
 [[package]]
 name = "oneclient_polyplus"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "async-tungstenite 0.35.0",
  "bytes 1.12.1",
@@ -5118,7 +5121,7 @@ dependencies = [
 
 [[package]]
 name = "oneclient_protocol"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "anyhow",
  "directories",
@@ -5498,7 +5501,7 @@ checksum = "2f3a9f18d041e6d0e102a0a46750538147e5e8992d3b4873aaafee2520b00ce3"
 
 [[package]]
 name = "polyio"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "astral-tokio-tar",
  "async-compression",
@@ -8384,6 +8387,21 @@ name = "weezl"
 version = "0.1.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88"
+
+[[package]]
+name = "white_update"
+version = "1.0.1"
+dependencies = [
+ "anyhow",
+ "reqwest 0.13.5",
+ "ring",
+ "rustls",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2 0.11.0",
+ "tokio",
+]
 
 [[package]]
 name = "whoami"

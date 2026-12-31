@@ -173,7 +173,7 @@ impl Default for LauncherSettings {
             white_start_client: false,
             settings_version: CURRENT_SETTINGS_VERSION,
             log_debug: false,
-            auto_update: false, // Users opt in during onboarding or in Launcher settings.
+            auto_update: true, // Check after setup. Installation always requires confirmation.
             crash_reporting: true,
             discord_enabled: true,
             discord_details: true,

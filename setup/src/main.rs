@@ -111,7 +111,32 @@ fn shortcut(dir: &Path, exe: &Path, menu: &Path) -> Result<()> {
     }
     Ok(())
 }
+fn wait_for_launcher(pid: u32) -> Result<()> {
+    use windows::Win32::{
+        Foundation::{CloseHandle, ERROR_INVALID_PARAMETER, WAIT_OBJECT_0},
+        System::Threading::{OpenProcess, PROCESS_SYNCHRONIZE, WaitForSingleObject},
+    };
+    if pid == 0 || pid == std::process::id() {
+        return Err("Invalid launcher PID".into());
+    }
+    unsafe {
+        let handle = match OpenProcess(PROCESS_SYNCHRONIZE, false, pid) {
+            Ok(h) => h,
+            Err(e) if e.code() == ERROR_INVALID_PARAMETER.to_hresult() => return Ok(()),
+            Err(e) => return Err(e.into()),
+        };
+        let status = WaitForSingleObject(handle, 120_000);
+        CloseHandle(handle)?;
+        if status != WAIT_OBJECT_0 {
+            return Err("Close WhiteLauncher and retry the update.".into());
+        }
+    }
+    Ok(())
+}
 fn run(verify: bool) -> Result<()> {
+    if env::args_os().nth(1).as_deref() == Some(std::ffi::OsStr::new("--update")) {
+        wait_for_launcher(env::args().nth(2).ok_or("Missing launcher PID")?.parse()?)?;
+    }
     if verify {
         let dir = env::current_exe()?.parent().unwrap().join("verify");
         fs::create_dir(&dir)?;
@@ -153,5 +178,18 @@ fn main() {
             }
         }
         std::process::exit(1)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn update_waits_for_previous_process() {
+        assert!(wait_for_launcher(0).is_err());
+        assert!(wait_for_launcher(std::process::id()).is_err());
+        let mut child = Command::new("cmd.exe").args(["/d", "/c", "exit", "0"]).spawn().unwrap();
+        wait_for_launcher(child.id()).unwrap();
+        assert!(child.try_wait().unwrap().unwrap().success());
     }
 }

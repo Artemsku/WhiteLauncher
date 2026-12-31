@@ -31,6 +31,8 @@ jobs:
           if ($LASTEXITCODE) {throw 'Rust update failed'}
           $env:JAVA_HOME=$env:JAVA_HOME_21_X64
           ./prepare-build.ps1
+          cargo test --locked -p white_update
+          if ($LASTEXITCODE) {throw 'Update verification tests failed'}
           ./build-local.ps1 -Release
           cargo test --locked -p oneclient_discord --lib
           if ($LASTEXITCODE) {throw 'RPC tests failed'}
@@ -72,4 +74,5 @@ jobs:
           fi
           tags=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$version" --jq '.[].ref')
           if grep -Fxq "refs/tags/$version" <<< "$tags"; then exit 1; fi
+          echo 'Before publishing, sign the exact installer locally and attach WhiteLauncher-Setup.exe.sig. See BUILD.md.' >> "$GITHUB_STEP_SUMMARY"
           gh release create "$version" --draft --target "$GITHUB_SHA" --title "$version" --notes-file release.md WhiteLauncher-Setup.exe WhiteLauncher-Setup.exe.sha256
