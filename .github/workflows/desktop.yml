@@ -37,7 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -z "$PREVIOUS" || "$PREVIOUS" != "$(git rev-parse HEAD^)" ]]; then exit 0; fi
-          git diff --quiet HEAD^ HEAD -- . ':!distribution/desktop/package.sh' ':!distribution/desktop/whitelauncher.desktop' ':!.github/workflows/desktop.yml' || exit 0
+          git diff --quiet HEAD^ HEAD -- . ':!distribution/desktop/PKGBUILD' ':!distribution/desktop/arch.sh' ':!distribution/desktop/package.sh' ':!distribution/desktop/whitelauncher.desktop' ':!.github/workflows/desktop.yml' || exit 0
           id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$PREVIOUS&event=push" --jq '.workflow_runs[] | select(.path == ".github/workflows/desktop.yml" and .head_branch == "packaging/desktop-1.0.1") | .id' | head -1)
           if [[ -n "$id" && "$RUNNER_OS" == macOS ]]; then
             for i in {1..36}; do
@@ -102,6 +102,17 @@ jobs:
         with:
           name: WhiteLauncher-${{ matrix.name }}
           path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Build, install and launch on Arch Linux
+        if: runner.os == 'Linux'
+        timeout-minutes: 12
+        run: bash distribution/desktop/arch.sh
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: WhiteLauncher-Arch-x86_64
+          path: arch-dist/*
           if-no-files-found: error
           retention-days: 14
       - name: Install DEB on Ubuntu and Debian and RPM on Fedora

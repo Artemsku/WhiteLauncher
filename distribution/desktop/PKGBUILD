@@ -1,0 +1,18 @@
+pkgname=whitelauncher
+pkgver=1.0.1
+pkgrel=1
+pkgdesc='Minecraft launcher with WhiteClient profiles'
+arch=('x86_64')
+url='https://github.com/Artemsku/WhiteLauncher'
+license=('GPL-3.0-only')
+depends=('glibc' 'gcc-libs' 'fontconfig' 'freetype2' 'libx11' 'libxcursor' 'libxi'
+         'libxrandr' 'libxkbcommon-x11' 'wayland' 'libglvnd' 'dbus' 'xdg-utils'
+         'openssl' 'zlib')
+options=('!strip' '!debug')
+
+package() {
+    install -Dm755 "$startdir/WhiteLauncher" "$pkgdir/usr/bin/whitelauncher"
+    install -Dm644 "$startdir/whitelauncher.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/whitelauncher.png"
+    install -Dm644 "$startdir/whitelauncher.desktop" "$pkgdir/usr/share/applications/whitelauncher.desktop"
+    install -Dm644 "$startdir"/{LICENSE,ATTRIBUTION.md,NOTICE.txt} -t "$pkgdir/usr/share/licenses/$pkgname/"
+}
