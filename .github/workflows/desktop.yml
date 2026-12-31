@@ -1,7 +1,7 @@
 name: macOS and Linux packages
 on:
   push:
-    branches: [packaging/desktop-1.0.1]
+    branches: [test]
   workflow_dispatch:
 permissions:
   contents: read
@@ -38,7 +38,7 @@ jobs:
           set -euo pipefail
           if [[ -z "$PREVIOUS" || "$PREVIOUS" != "$(git rev-parse HEAD^)" ]]; then exit 0; fi
           git diff --quiet HEAD^ HEAD -- . ':!distribution/desktop/PKGBUILD' ':!distribution/desktop/arch.sh' ':!distribution/desktop/package.sh' ':!distribution/desktop/whitelauncher.desktop' ':!.github/workflows/desktop.yml' || exit 0
-          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$PREVIOUS&event=push" --jq '.workflow_runs[] | select(.path == ".github/workflows/desktop.yml" and .head_branch == "packaging/desktop-1.0.1") | .id' | head -1)
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$PREVIOUS&event=push" --jq '.workflow_runs[] | select(.path == ".github/workflows/desktop.yml" and .head_branch == "test") | .id' | head -1)
           if [[ -n "$id" && "$RUNNER_OS" == macOS ]]; then
             for i in {1..36}; do
               status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" --jq '.jobs[] | select(.name | contains("${{ matrix.name }}")) | .status')
