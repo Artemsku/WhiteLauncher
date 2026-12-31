@@ -1,7 +1,7 @@
 {
   "white.update.auto": "Buscar actualizaciones al iniciar",
   "white.update.help": "La instalación requiere confirmación. El lanzador se reiniciará.",
-  "white.update.check": "Comprobar ahora",
+  "white.update.check": "Buscar actualizaciones",
   "white.update.now": "Actualizar ahora",
   "white.update.later": "Recordar después",
   "white.update.skip": "Omitir esta versión",

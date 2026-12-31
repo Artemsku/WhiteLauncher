@@ -1,7 +1,7 @@
 {
   "white.update.auto": "Check for updates at startup",
   "white.update.help": "Only install after confirmation. The launcher will restart.",
-  "white.update.check": "Check now",
+  "white.update.check": "Check for updates",
   "white.update.now": "Update now",
   "white.update.later": "Remind me later",
   "white.update.skip": "Skip this version",

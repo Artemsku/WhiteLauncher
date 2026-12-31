@@ -1,7 +1,7 @@
 {
   "white.update.auto": "Проверять обновления при запуске",
   "white.update.help": "Установка только с подтверждения. Лаунчер перезапустится.",
-  "white.update.check": "Проверить сейчас",
+  "white.update.check": "Проверить обновления",
   "white.update.now": "Обновить сейчас",
   "white.update.later": "Напомнить позже",
   "white.update.skip": "Пропустить версию",

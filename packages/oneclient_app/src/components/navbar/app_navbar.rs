@@ -358,6 +358,16 @@ impl Component for NavbarRight {
             }))
             .child(
                 super::navbar_button(foreground)
+                    .tooltip(t("white.update.check"))
+                    .child(Icon::new(IconType::RefreshCw01).size(20.))
+                    .on_press(|_| {
+                        if let Ok(state) = crate::launcher::state() {
+                            crate::updater::spawn_update_check(false, state.services.events.clone());
+                        }
+                    }),
+            )
+            .child(
+                super::navbar_button(foreground)
                     .tooltip(t("white.settings"))
                     .child(Icon::new(IconType::Settings02).size(20.))
                     .on_press(move |_| {

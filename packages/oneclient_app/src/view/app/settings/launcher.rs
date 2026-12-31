@@ -145,12 +145,7 @@ impl Component for SettingsLauncher {
                 IconType::RefreshCw01,
                 t("white.update.auto"),
                 t("white.update.help"),
-                rect().horizontal().cross_align(Alignment::Center).spacing(10.)
-                    .child(Button::new().secondary().small().text(t("white.update.check")).on_press(|_| {
-                        if let Ok(state) = crate::launcher::state() {
-                            crate::updater::spawn_update_check(false, state.services.events.clone());
-                        }
-                    })).child(toggle(automatic_updates)),
+                resettable(toggle(automatic_updates), automatic_updates, defaults.auto_update),
             ))
             .child(settings_row(
                 IconType::Discord,

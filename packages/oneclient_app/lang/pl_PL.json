@@ -1,7 +1,7 @@
 {
   "white.update.auto": "Sprawdzaj aktualizacje przy starcie",
   "white.update.help": "Instalacja wymaga zgody. Launcher uruchomi się ponownie.",
-  "white.update.check": "Sprawdź teraz",
+  "white.update.check": "Sprawdź aktualizacje",
   "white.update.now": "Aktualizuj teraz",
   "white.update.later": "Przypomnij później",
   "white.update.skip": "Pomiń tę wersję",
